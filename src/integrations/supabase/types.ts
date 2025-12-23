@@ -22,7 +22,6 @@ export type Database = {
           full_name: string | null
           id: string
           two_factor_enabled: boolean | null
-          two_factor_secret: string | null
           updated_at: string
           user_id: string
         }
@@ -33,7 +32,6 @@ export type Database = {
           full_name?: string | null
           id?: string
           two_factor_enabled?: boolean | null
-          two_factor_secret?: string | null
           updated_at?: string
           user_id: string
         }
@@ -44,7 +42,30 @@ export type Database = {
           full_name?: string | null
           id?: string
           two_factor_enabled?: boolean | null
-          two_factor_secret?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_2fa_secrets: {
+        Row: {
+          created_at: string
+          encrypted_secret: string
+          id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          encrypted_secret: string
+          id?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          encrypted_secret?: string
+          id?: string
           updated_at?: string
           user_id?: string
         }
@@ -76,11 +97,20 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      disable_2fa: { Args: { _user_id: string }; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
+        Returns: boolean
+      }
+      setup_2fa_secret: {
+        Args: { _secret: string; _user_id: string }
+        Returns: boolean
+      }
+      verify_2fa_code: {
+        Args: { _code: string; _user_id: string }
         Returns: boolean
       }
     }
