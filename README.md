@@ -1,5 +1,7 @@
 # TechDetect · Local project inventory
 
+**[Open the live app](https://div68143.github.io/heart-and-home-web/)**
+
 Open [studio/index.html](studio/index.html) in a browser. This standalone edition needs no account, server or API key. The original React and Supabase interface remains in the repository as an earlier prototype.
 
 Choose a package.json file from a project you manage or paste its JSON. **Load example** provides a small demonstration. Review package counts, categories and build script names. Filter by package name and export the inventory as JSON.
